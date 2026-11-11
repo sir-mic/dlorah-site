@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a0f1e" />
+  <title>D&rsquo;lorah &mdash; Scripture on screen, simply.</title>
+  <meta
+    name="description"
+    content="D&rsquo;lorah is a calm, keyboard-first Bible presentation app for church volunteers. Search English or Tagalog references, preview the verse, and send it live."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="D&rsquo;lorah &mdash; Scripture on screen, simply." />
+  <meta
+    property="og:description"
+    content="A Windows desktop app for putting Scripture on screen without the Sunday-morning scramble. Live demo, product tour, themes, and Bible library."
+  />
+  <meta property="og:image" content="assets/screenshots/06_output_window.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Icon sprite: same-document <use> references keep the site self-contained. -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.2-3.2" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6" /><path d="M20 4 10 14" /><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z" /><path d="M19 15v3" /><path d="M17.5 16.5h3" /><path d="M5 15v2" /></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3Z" /></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><path d="M22 12H2" /><path d="M5.5 5h13l3.5 7v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6Z" /><path d="M6 16h.01M10 16h.01" /></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><path d="M12 20h.01" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a15 15 0 0 1 0 18" /><path d="M12 3a15 15 0 0 0 0 18" /></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M4 20h16" /></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2Z" /><path d="M12 9v5" /><path d="M12 17h.01" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12" /><path d="m18 6-12 12" /></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6" /><path d="M15 3h6v6" /><path d="M9 21H3v-6" /><path d="M15 21h6v-6" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h5a4 4 0 0 0 4-4 7 7 0 0 0-9-6Z" /><circle cx="7.5" cy="10.5" r=".7" /><circle cx="12" cy="7.5" r=".7" /><circle cx="16.5" cy="10.5" r=".7" /></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5" /><path d="M13 6 4 15l5 5L18 11Z" /><path d="m6 3 .7 2.3L9 6l-2.3.7L6 9l-.7-2.3L3 6l2.3-.7Z" /></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5" /><path d="M4 20 21 3" /><path d="M21 16v5h-5" /><path d="m15 15 6 6" /><path d="m4 4 5 5" /></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" /></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 1.8-2.5 3.5" /><path d="M12 17h.01" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L3.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H1.8v-4H2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L3.2 7 6 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L18.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H20a1.7 1.7 0 0 0-1.6 1Z" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6" /></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1" /><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M6 6l1 15h10l1-15" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" /><circle cx="12" cy="12" r="2.5" /></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="D&rsquo;lorah home">
+        <img src="assets/logo.png" alt="" width="32" height="32" />
+        <span class="brand-word">D&rsquo;LORAH</span>
+        <span class="brand-beta">Beta</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#why">Why</a>
+        <a href="#demo">Live demo</a>
+        <a href="#tour">Tour</a>
+        <a href="#themes">Themes</a>
+        <a href="#bibles">Bibles</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="palette-btn" type="button" data-open-palette aria-label="Open command palette">
+          <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+          <span class="palette-label">Jump to</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/Dlorah-0.8.0-beta.2-setup.exe"
+          download
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get beta
+          <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01. Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy" data-reveal>
+            <p class="hero-badge"><span class="pulse-dot" aria-hidden="true"></span> 0.8.0-beta.2 &middot; Windows desktop</p>
+            <h1>Scripture on screen,<br /><em>simply.</em></h1>
+            <p class="lede">
+              D&rsquo;lorah helps the person running the slides put a Bible verse on screen
+              quickly. Type a reference. Preview the verse. Send it live.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#demo">
+                Try the live demo
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+              </a>
+              <a
+                class="btn btn-ghost btn-lg"
+                href="https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/Dlorah-0.8.0-beta.2-setup.exe"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download beta
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li><strong>4</strong> Bibles offline</li>
+              <li><strong>No</strong> account needed</li>
+              <li><strong>Windows</strong> 10 &amp; 11</li>
+            </ul>
+          </div>
+
+          <div class="hero-stage" data-tilt data-reveal style="--d: 100ms">
+            <div class="stage-inner">
+              <div class="screen-frame">
+                <div class="screen-topbar">
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="screen-title">Output &middot; Display 2</span>
+                  <span class="screen-live"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
+                </div>
+                <div class="screen-media">
+                  <img
+                    src="assets/screenshots/06_output_window.png"
+                    alt="The D&rsquo;lorah output window showing Psalm 23:1&ndash;3 in a clean, full-screen layout."
+                    width="1600"
+                    height="900"
+                  />
+                  <span class="screen-caption"><span class="tag">OUTPUT</span> Psalm 23:1&ndash;3</span>
+                </div>
+              </div>
+
+              <aside class="float-control" aria-label="Live Control preview">
+                <div class="fc-top">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  Live Control
+                  <span class="fc-badge">KJV</span>
+                </div>
+                <div class="fc-field">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                  Psalm 23:1&ndash;3
+                  <kbd>/</kbd>
+                </div>
+                <div class="fc-preview">
+                  <div class="fc-ref">Psalm 23:1&ndash;3</div>
+                  <p>The LORD is my shepherd; I shall not want&hellip;</p>
+                </div>
+                <div class="fc-actions">
+                  <span class="fc-btn">Preview</span>
+                  <span class="fc-btn green">Display on Output</span>
+                </div>
+              </aside>
+
+              <span class="stage-chip chip-a">
+                <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                John 3:16 parsed
+              </span>
+              <span class="stage-chip chip-b">
+                <span class="live-dot" aria-hidden="true"></span>
+                Live on output
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats-strip" aria-label="D&rsquo;lorah at a glance">
+          <div class="stat"><strong>04</strong><span>Bibles bundled<br />for offline use</span></div>
+          <div class="stat"><strong>66</strong><span>Books recognized<br />in reference search</span></div>
+          <div class="stat"><strong>01</strong><span>Search field for the<br />whole workflow</span></div>
+          <div class="stat"><strong>00</strong><span>Accounts, clouds,<br />or subscriptions</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Why -->
+    <section class="section section-light" id="why">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">01 / Why</span>
+            <p class="eyebrow">The why</p>
+          </div>
+          <div class="section-intro">
+            <h2>Less fiddling,<br /><em>more listening.</em></h2>
+            <p class="lede">
+              On a Sunday morning, the last thing anyone wants is to fight with software.
+              D&rsquo;lorah keeps the next verse one search away, with a preview before anything
+              reaches the congregation.
+            </p>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card before" data-reveal>
+            <p class="why-kicker">Before &middot; a typical Sunday</p>
+            <h3>The scramble between windows</h3>
+            <ul class="why-list">
+              <li>
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></span>
+                <span><strong>One app for the Bible, another for slides</strong>Copy, paste, reformat, and hope the right verse lands on the right screen.</span>
+              </li>
+              <li>
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></span>
+                <span><strong>The congregation sees the wrong thing</strong>No preview means a mistyped reference goes live before anyone catches it.</span>
+              </li>
+              <li>
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></span>
+                <span><strong>Every week starts from scratch</strong>The same slide is rebuilt because the look was never saved anywhere.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="why-card after" data-reveal style="--d: 80ms">
+            <p class="why-kicker">After &middot; with D&rsquo;lorah</p>
+            <h3>One calm control screen</h3>
+            <ul class="why-list">
+              <li>
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+                <span><strong>English or Tagalog references</strong>Type <em>John 3:16</em>, <em>Juan 3:16</em>, a whole chapter, or a verse range.</span>
+              </li>
+              <li>
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+                <span><strong>Preview first, then display</strong>Check the wording and Bible version. The output changes only when you say so.</span>
+              </li>
+              <li>
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+                <span><strong>Themes and verse history that persist</strong>Save a look once, reuse it every service, and bring back a verse with one click.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="manifesto" data-reveal>
+          <blockquote>Type a reference.<br />See the verse.<br /><em>Send it live.</em></blockquote>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <span class="n">1</span>
+              <div><strong>Reference</strong><span>John 3:16, Juan 3:16, Psalm 23:1&ndash;3.</span></div>
+            </div>
+            <div class="flow-step">
+              <span class="n">2</span>
+              <div><strong>Preview</strong><span>Check the wording and the translation.</span></div>
+            </div>
+            <div class="flow-step">
+              <span class="n">3</span>
+              <div><strong>Display</strong><span>One click, or Ctrl+Enter, to go live.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Live demo -->
+    <section class="section section-dark demo-section" id="demo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">02 / Live demo</span>
+            <p class="eyebrow">Try it now</p>
+          </div>
+          <div class="section-intro">
+            <h2>A real parser,<br /><em>right here.</em></h2>
+            <p class="lede">
+              This is a working preview of the same flow. Type an English or Tagalog book name,
+              parse a chapter or range, and send it to the sample output. It runs entirely in
+              your browser using a public-domain King James Version sample.
+            </p>
+          </div>
+        </div>
+
+        <div class="demo-shell" data-reveal>
+          <div class="demo-chrome">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo-title">
+              <img src="assets/logo.png" alt="" width="16" height="16" />
+              D&rsquo;lorah &middot; Live Control (web demo)
+            </span>
+            <span class="demo-status"><span class="live-dot" aria-hidden="true"></span> KJV &middot; Public domain</span>
+          </div>
+
+          <div class="demo-body">
+            <div class="demo-control">
+              <form class="demo-search-row" id="demo-form" autocomplete="off">
+                <label class="demo-input" for="demo-ref">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                  <input
+                    id="demo-ref"
+                    name="reference"
+                    type="text"
+                    placeholder="John 3:16, Juan 3:16, Psalm 23:1-3"
+                    aria-describedby="demo-hint"
+                    spellcheck="false"
+                  />
+                  <kbd>/</kbd>
+                </label>
+                <button class="btn btn-primary btn-sm" type="submit" id="demo-parse">
+                  Parse
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                </button>
+              </form>
+
+              <div class="demo-subrow">
+                <span class="demo-version">
+                  Version <span class="badge">KJV</span>
+                  <span class="offline-tag">
+                    <svg class="icon" aria-hidden="true"><use href="#i-drive" /></svg>
+                    Curated sample
+                  </span>
+                </span>
+                <button class="switch-row" id="demo-auto" type="button" role="switch" aria-checked="false">
+                  <span class="switch" aria-hidden="true"></span>
+                  Auto-display
+                </button>
+              </div>
+
+              <div class="demo-chips" aria-label="Suggested references">
+                <button class="chip" type="button" data-demo-ref="John 3:16">John 3:16</button>
+                <button class="chip" type="button" data-demo-ref="Juan 3:16">Juan 3:16</button>
+                <button class="chip" type="button" data-demo-ref="Psalm 23:1-3">Psalm 23:1&ndash;3</button>
+                <button class="chip" type="button" data-demo-ref="Romans 8:28">Romans 8:28</button>
+                <button class="chip" type="button" data-demo-ref="Proverbs 3:5-6">Proverbs 3:5&ndash;6</button>
+                <button class="chip" type="button" data-demo-ref="Isaiah 41:10">Isaiah 41:10</button>
+                <button class="chip" type="button" data-demo-ref="Matthew 5:14-16">Matthew 5:14&ndash;16</button>
+                <button class="chip" type="button" data-demo-ref="Filipos 4:13">Filipos 4:13</button>
+              </div>
+
+              <div class="demo-error" id="demo-error" role="alert" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+                <span id="demo-error-text"></span>
+              </div>
+
+              <div class="demo-cards">
+                <article class="demo-card" id="demo-preview-card">
+                  <div class="demo-card-head">
+                    <span>Preview</span>
+                    <span class="ref" id="demo-preview-ref">Psalm 23:1&ndash;3</span>
+                  </div>
+                  <div class="demo-card-body" id="demo-preview-body" aria-live="polite">
+                    <div class="preview-ref">Psalm 23:1&ndash;3</div>
+                    <span id="demo-preview-text">The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name&rsquo;s sake.</span>
+                  </div>
+                  <div class="demo-card-foot">
+                    <button class="btn btn-green btn-block" type="button" id="demo-display">
+                      Display on output
+                      <kbd>Ctrl &#8629;</kbd>
+                    </button>
+                  </div>
+                </article>
+
+                <article class="demo-card" id="demo-live-card">
+                  <div class="demo-card-head">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    Currently live
+                    <div class="demo-nav" aria-label="Navigate verses">
+                      <button class="icon-btn" type="button" id="demo-prev" aria-label="Previous verse" title="Previous verse">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-left" /></svg>
+                      </button>
+                      <button class="icon-btn" type="button" id="demo-next" aria-label="Next verse" title="Next verse">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="demo-card-body" id="demo-live-body" aria-live="polite">
+                    <div class="preview-ref" id="demo-live-ref">Psalm 23:1&ndash;3</div>
+                    <span id="demo-live-text">The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name&rsquo;s sake.</span>
+                  </div>
+                  <div class="demo-card-head" style="border-top: 1px solid #1d2a42; border-bottom: 0">
+                    <span class="badge" style="margin-left: 0">LIVE</span>
+                    <span class="ref" id="demo-live-meta">KJV &middot; 3 verses</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="demo-history">
+                <div class="demo-history-head">
+                  <span>Verse history</span>
+                  <button type="button" id="demo-clear-history">Clear</button>
+                </div>
+                <div class="history-list" id="demo-history-list" aria-live="polite"></div>
+              </div>
+
+              <p class="demo-output-note" id="demo-hint">
+                <strong>Try Juan 3:16.</strong> Tagalog book names parse too. This demo shows a
+                curated KJV sample; chapter-only references are trimmed to six verses here.
+              </p>
+            </div>
+
+            <div class="demo-output">
+              <div class="output-frame">
+                <div class="output-screen" id="demo-output-screen" aria-live="polite">
+                  <div class="output-ref" id="demo-output-ref">Psalm 23:1&ndash;3</div>
+                  <p class="output-text" id="demo-output-text">The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name&rsquo;s sake.</p>
+                  <span class="output-version" id="demo-output-version">KING JAMES VERSION</span>
+                </div>
+                <div class="output-toolbar">
+                  <span class="live"><span class="live-dot" aria-hidden="true"></span> OUTPUT WINDOW</span>
+                  <span>1920 &times; 1080 &middot; 16:9</span>
+                </div>
+              </div>
+
+              <p class="demo-output-note">
+                <strong>Why a sample?</strong> The demo only bundles public-domain KJV text so
+                the page stays small and the wording stays verifiable. The desktop app adds
+                NKJV, Ang Salita ng Dios, and Magandang Balita Biblia.
+              </p>
+
+              <div class="demo-history" style="margin-top: 0.1rem">
+                <div class="demo-history-head">
+                  <span>Demo shortcuts</span>
+                  <span style="color: #7f96bb; font-weight: 400; font-size: 0.56rem">Global on this page</span>
+                </div>
+                <div style="display: grid; gap: 0.3rem; padding: 0.45rem">
+                  <div class="mini-line" style="font-size: 0.6rem"><kbd>/</kbd> Focus reference</div>
+                  <div class="mini-line" style="font-size: 0.6rem"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>&#8629;</kbd> Parse</div>
+                  <div class="mini-line" style="font-size: 0.6rem"><kbd>Ctrl</kbd><kbd>&#8629;</kbd> Display on output</div>
+                  <div class="mini-line" style="font-size: 0.6rem"><kbd>Alt</kbd><kbd>&larr;</kbd><kbd>&rarr;</kbd> Previous / next verse</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Product tour -->
+    <section class="section section-paper" id="tour">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">03 / Product tour</span>
+            <p class="eyebrow">The screens</p>
+          </div>
+          <div class="section-intro">
+            <h2>Seven screens.<br /><em>One calm workflow.</em></h2>
+            <p class="lede">
+              Every screen exists to get a verse on the screen without losing the thread.
+              Pick a stop, or open the guided tour for the full walkthrough.
+            </p>
+          </div>
+        </div>
+
+        <div class="tour-shell" data-reveal>
+          <div class="tour-rail" id="tour-tabs" role="tablist" aria-label="Product screens" aria-orientation="vertical">
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-0" aria-selected="true" aria-controls="tour-panel" data-tour-index="0">
+              <span class="tab-num">1</span> Live Control
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-1" aria-selected="false" aria-controls="tour-panel" data-tour-index="1" tabindex="-1">
+              <span class="tab-num">2</span> Output Window
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-2" aria-selected="false" aria-controls="tour-panel" data-tour-index="2" tabindex="-1">
+              <span class="tab-num">3</span> Canvas Editor
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-3" aria-selected="false" aria-controls="tour-panel" data-tour-index="3" tabindex="-1">
+              <span class="tab-num">4</span> Bible Library
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-4" aria-selected="false" aria-controls="tour-panel" data-tour-index="4" tabindex="-1">
+              <span class="tab-num">5</span> Settings
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-5" aria-selected="false" aria-controls="tour-panel" data-tour-index="5" tabindex="-1">
+              <span class="tab-num">6</span> Integrated View
+            </button>
+            <button class="tour-tab" type="button" role="tab" id="tour-tab-6" aria-selected="false" aria-controls="tour-panel" data-tour-index="6" tabindex="-1">
+              <span class="tab-num">7</span> Compact Control
+            </button>
+          </div>
+
+          <div class="tour-stage">
+            <article class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tour-tab-0">
+              <div class="tour-visual">
+                <div class="shot-frame">
+                  <div class="shot-ratio">
+                    <span class="shot-badge" id="tour-badge"><span class="live-dot" aria-hidden="true"></span> Live Control</span>
+                    <img
+                      id="tour-image"
+                      src="assets/screenshots/02_live_control.png"
+                      alt="D&rsquo;lorah Live Control showing a reference search, verse preview, version picker, and verse list."
+                      width="1600"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <button class="shot-expand" type="button" id="tour-expand" aria-label="Open screenshot larger">
+                      <svg class="icon" aria-hidden="true"><use href="#i-expand" /></svg>
+                      Expand
+                    </button>
+                  </div>
+                </div>
+                <p class="shot-caption" id="tour-caption">
+                  Search, preview, and the current live verse share one screen. Local versions load instantly.
+                </p>
+              </div>
+
+              <div class="tour-detail">
+                <p class="tour-kicker" id="tour-kicker">01 &middot; Live Control</p>
+                <h3 id="tour-title">Search, preview, send.</h3>
+                <p id="tour-description">
+                  The home base for the person serving. Type a reference, choose a version,
+                  check the wording, then display it. The verse list keeps everything you have
+                  shown, ready to reuse.
+                </p>
+                <ul class="tour-points" id="tour-points">
+                  <li>English or Tagalog book names, chapter-only or verse ranges.</li>
+                  <li>Preview first; the output changes only when you press Display.</li>
+                  <li>Auto-display, keep-on-top, compact control, and help live here.</li>
+                </ul>
+                <div class="tour-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="open-guided">
+                    <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg>
+                    Guided tour
+                  </button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="tour-prev" style="border-color: var(--line-strong); background: transparent; color: var(--text)">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+                    Prev
+                  </button>
+                  <button class="btn btn-primary btn-sm" type="button" id="tour-next">
+                    Next
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+                  </button>
+                  <span class="tour-progress">
+                    <span class="bar"><i id="tour-bar" style="--progress: 14%"></i></span>
+                    <span id="tour-count">1 / 7</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Theme studio -->
+    <section class="section section-light" id="themes">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">04 / Theme studio</span>
+            <p class="eyebrow">Make it yours</p>
+          </div>
+          <div class="section-intro">
+            <h2>Design the slide,<br /><em>not the workflow.</em></h2>
+            <p class="lede">
+              The Canvas Editor gives you a 1920&times;1080 stage, layers, fonts, colors,
+              alignment guides, and backgrounds. Start from one of six one-click presets &mdash;
+              Sanctuary, Dawn, Olive, Midnight, Paper, or Aurora &mdash; then save your own
+              reusable theme. This miniature studio borrows the same ideas.
+            </p>
+          </div>
+        </div>
+
+        <div class="studio" data-reveal>
+          <div class="studio-preview">
+            <div class="studio-frame">
+              <div class="studio-screen theme-sanctuary" id="studio-screen">
+                <div class="studio-ref" id="studio-ref">PSALM 23:1</div>
+                <p class="studio-verse" id="studio-verse">The LORD is my shepherd; I shall not want.</p>
+                <span class="studio-version" id="studio-version">KING JAMES VERSION</span>
+              </div>
+              <div class="studio-toolbar">
+                <span class="theme-name" id="studio-name">Sanctuary</span>
+                <span class="live"><span class="live-dot" aria-hidden="true"></span> Live preview</span>
+              </div>
+            </div>
+            <p class="studio-note">
+              A simplified 16:9 preview. The desktop editor supports draggable layers with
+              snapping, background gradients and images, per-element fonts, auto-fit text, and
+              save/update/duplicate.
+            </p>
+          </div>
+
+          <div class="studio-controls">
+            <div class="control-group">
+              <span class="control-label" id="studio-theme-label">Theme</span>
+              <div class="theme-swatches" role="radiogroup" aria-labelledby="studio-theme-label">
+                <button class="swatch" type="button" role="radio" aria-checked="true" data-theme="sanctuary" style="--swatch: linear-gradient(150deg, #1a2c5c, #0b1020)">
+                  <i aria-hidden="true"></i> Sanctuary
+                </button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" data-theme="dawn" style="--swatch: linear-gradient(150deg, #fbf2e3, #e5cfaa)">
+                  <i aria-hidden="true"></i> Dawn
+                </button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" data-theme="olive" style="--swatch: linear-gradient(150deg, #33452f, #16231d)">
+                  <i aria-hidden="true"></i> Olive
+                </button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" data-theme="midnight" style="--swatch: linear-gradient(150deg, #161d29, #05070c)">
+                  <i aria-hidden="true"></i> Midnight
+                </button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" data-theme="paper" style="--swatch: linear-gradient(150deg, #fffdf8, #ece5d7)">
+                  <i aria-hidden="true"></i> Paper
+                </button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" data-theme="aurora" style="--swatch: linear-gradient(150deg, #155e75, #312e81)">
+                  <i aria-hidden="true"></i> Aurora
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="studio-font">Typeface</label>
+              <div class="select-wrap">
+                <select id="studio-font">
+                  <option value="Fraunces, Georgia, serif">Fraunces</option>
+                  <option value="Georgia, serif" selected>Georgia</option>
+                  <option value="'Palatino Linotype', Palatino, serif">Palatino</option>
+                  <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                  <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                  <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                  <option value="Consolas, monospace">Consolas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="studio-size">Verse size <output id="studio-size-out">64</output></label>
+              <input class="range" id="studio-size" type="range" min="40" max="110" value="64" step="1" style="--fill: 34%" />
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Alignment</span>
+              <div class="segmented" role="group" aria-label="Text alignment">
+                <button type="button" data-align="left" aria-pressed="false">Left</button>
+                <button type="button" data-align="center" aria-pressed="true">Center</button>
+                <button type="button" data-align="right" aria-pressed="false">Right</button>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button class="btn" type="button" id="studio-random">
+                <svg class="icon" aria-hidden="true"><use href="#i-shuffle" /></svg>
+                Surprise me
+              </button>
+              <button class="btn" type="button" id="studio-copy">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                Copy theme JSON
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Bible library -->
+    <section class="section section-paper" id="bibles">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">05 / Bible library</span>
+            <p class="eyebrow">Translations</p>
+          </div>
+          <div class="section-intro">
+            <h2>Know what<br /><em>you&rsquo;re showing.</em></h2>
+            <p class="lede">
+              Four translations are bundled for offline use.
+              The library surfaces language, publisher, license, and storage before anything
+              goes live.
+            </p>
+          </div>
+        </div>
+
+        <div class="bible-toolbar">
+          <div class="filter-chips" role="group" aria-label="Filter translations">
+            <button class="filter-chip" type="button" data-bible-filter="all" aria-pressed="true">All</button>
+            <button class="filter-chip" type="button" data-bible-filter="en" aria-pressed="false">English</button>
+            <button class="filter-chip" type="button" data-bible-filter="tl" aria-pressed="false">Tagalog</button>
+          </div>
+          <label class="bible-search" for="bible-search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <input id="bible-search" type="search" placeholder="Search name, abbreviation, language" autocomplete="off" />
+          </label>
+        </div>
+
+        <p class="bible-count" id="bible-count" aria-live="polite">Showing 4 translations &middot; 4 available offline</p>
+
+        <div class="bible-grid" id="bible-grid">
+          <article class="bible-card" data-status="local" data-lang="en" data-search="new king james version nkjv english">
+            <div class="bible-top">
+              <span class="bible-abbr">NKJV</span>
+              <span class="status offline"><svg class="icon" aria-hidden="true"><use href="#i-drive" /></svg> Pre-installed</span>
+            </div>
+            <h3>New King James Version</h3>
+            <p class="bible-meta">English &middot; 66 books &middot; 1982<br />Thomas Nelson</p>
+            <div class="bible-foot"><span class="license">Copyrighted</span><span>Offline</span></div>
+          </article>
+
+          <article class="bible-card" data-status="local" data-lang="tl" data-search="ang salita ng dios tagalog contemporary bible asd tagalog">
+            <div class="bible-top">
+              <span class="bible-abbr">ASD</span>
+              <span class="status offline"><svg class="icon" aria-hidden="true"><use href="#i-drive" /></svg> Pre-installed</span>
+            </div>
+            <h3>Ang Salita ng Dios</h3>
+            <p class="bible-meta">Tagalog &middot; 66 books &middot; 2015<br />Biblica, Inc.</p>
+            <div class="bible-foot"><span class="license">Copyrighted</span><span>Offline</span></div>
+          </article>
+
+          <article class="bible-card" data-status="local" data-lang="tl" data-search="magandang balita biblia mbb05 tagalog">
+            <div class="bible-top">
+              <span class="bible-abbr">MBB05</span>
+              <span class="status offline"><svg class="icon" aria-hidden="true"><use href="#i-drive" /></svg> Pre-installed</span>
+            </div>
+            <h3>Magandang Balita Biblia</h3>
+            <p class="bible-meta">Tagalog &middot; 66 books &middot; 2005<br />Philippine Bible Society</p>
+            <div class="bible-foot"><span class="license">Copyrighted</span><span>Offline</span></div>
+          </article>
+
+          <article class="bible-card" data-status="local" data-lang="en" data-search="king james version kjv english">
+            <div class="bible-top">
+              <span class="bible-abbr">KJV</span>
+              <span class="status offline"><svg class="icon" aria-hidden="true"><use href="#i-drive" /></svg> Pre-installed</span>
+            </div>
+            <h3>King James Version</h3>
+            <p class="bible-meta">English &middot; 66 books &middot; 1611<br />Public Domain</p>
+            <div class="bible-foot"><span class="license pd">Public domain</span><span>Offline</span></div>
+          </article>
+
+          <div class="bible-empty" id="bible-empty" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+            No translations match that search. Try a name, abbreviation, or language.
+          </div>
+        </div>
+
+        <div class="license-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+          <div>
+            <strong>Use Scripture carefully.</strong> Public-domain translations can be used
+            freely. NKJV, Ang Salita ng Dios, and Magandang Balita Biblia are copyrighted and
+            bundled for local use; public display or streaming may need permission from the
+            publisher. Imported Bibles are used under their own licenses. D&rsquo;lorah shows this
+            in plain language inside the library.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Bento details -->
+    <section class="section section-dark" id="inside">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">06 / Details</span>
+            <p class="eyebrow">Small details</p>
+          </div>
+          <div class="section-intro">
+            <h2>Built for the room,<br /><em>not the demo.</em></h2>
+            <p class="lede">
+              The features that matter on a Sunday are the ones that remove a click, a
+              window, or a moment of doubt. These are the details that do that.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card span-5" data-reveal>
+            <div class="bento-visual">
+              <div class="mini-line">
+                <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                <span class="tl">Juan 3:16</span>
+                <span class="cursor" aria-hidden="true"></span>
+              </div>
+              <div class="mini-line">
+                <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+                <span class="en">John 3:16</span> parsed
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Instant, forgiving search</h3>
+              <p>English or Tagalog book names, abbreviations, chapter-only references, and verse ranges. One field, 66 books.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4" data-reveal style="--d: 60ms">
+            <div class="bento-visual">
+              <div class="mini-card">
+                <div class="mini-card-head"><span class="live-dot" aria-hidden="true"></span> Preview &middot; KJV</div>
+                <div class="mini-card-text">&ldquo;For God so loved the world&hellip;&rdquo;</div>
+                <div class="mini-btn"><svg class="icon" aria-hidden="true"><use href="#i-play" /></svg> Display on output</div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Preview before live</h3>
+              <p>Check the wording and version in private. The congregation sees it only after you press Display.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-3" data-reveal style="--d: 120ms">
+            <div class="bento-visual">
+              <div class="mini-list">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Psalm 23:1&ndash;3</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> John 3:16</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Romans 8:28</span>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Verse history</h3>
+              <p>A one-click list of what you have shown. Jump back without retyping.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-6" data-reveal>
+            <div class="bento-visual">
+              <div class="mini-displays" style="grid-template-columns: 1fr 1fr">
+                <div class="mini-screen output" style="background: linear-gradient(150deg, #1b2d58, #0b1020)">PSALM 23:1</div>
+                <div class="mini-screen output" style="background: linear-gradient(150deg, #fbf2e3, #e5cfaa); color: #3a2b18">PSALM 23:1</div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Themes, not slide decks</h3>
+              <p>Fonts, colors, backgrounds, alignment, and placement. Save a look once and reuse it every week.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-6" data-reveal style="--d: 60ms">
+            <div class="bento-visual">
+              <div class="mini-displays">
+                <div class="mini-screen">CONTROL<br />WINDOW</div>
+                <div class="mini-arrow" aria-hidden="true">&rarr;</div>
+                <div class="mini-screen output">OUTPUT<br />SCREEN</div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>One room, any layout</h3>
+              <p>Separate windows for a projector, Integrated View for one laptop, or Compact Control when the desk is small.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4" data-reveal>
+            <div class="bento-visual">
+              <div class="mini-toggle">Auto-display on parse <span class="switch" aria-hidden="true"></span></div>
+              <div class="mini-card" style="margin-top: 0.35rem">
+                <div class="mini-card-head"><span class="live-dot" aria-hidden="true"></span> Sent straight to output</div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Auto-display, when you want it</h3>
+              <p>During a fast reading, parse and send in one step. The preview stays hidden until you turn it off.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4" data-reveal style="--d: 60ms">
+            <div class="bento-visual">
+              <div class="mini-local">
+                <span class="lock"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+                <span style="min-width: 0">
+                  <code>%APPDATA%/dlorah/</code>
+                  <small>Bibles &middot; themes &middot; verse list</small>
+                </span>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Local-first by default</h3>
+              <p>No account, no cloud library, no subscription. Your Bibles, themes, and verse list stay on your computer.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-4" data-reveal style="--d: 120ms">
+            <div class="bento-visual">
+              <div class="mini-keys">
+                <kbd>/</kbd><kbd>Ctrl</kbd><kbd>&#8629;</kbd><kbd>Alt</kbd><kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>?</kbd>
+              </div>
+              <div class="mini-line" style="margin-top: 0.4rem">
+                <svg class="icon" aria-hidden="true"><use href="#i-keyboard" /></svg>
+                Every shortcut is customizable
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Keyboard-first</h3>
+              <p>Keep your eyes on the congregation. Search, display, navigate, and switch versions without the mouse.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Shortcuts -->
+    <section class="section section-light" id="shortcuts">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">07 / Shortcuts</span>
+            <p class="eyebrow">Fast hands</p>
+          </div>
+          <div class="section-intro">
+            <h2>Keep your eyes<br /><em>on the room.</em></h2>
+            <p class="lede">
+              A reading can move quickly. Every default shortcut can be changed or cleared in
+              Settings, so the app fits the way you already serve.
+            </p>
+          </div>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-list" id="shortcut-list" data-reveal>
+            <div class="shortcut-row" data-keys="/">
+              <span class="action">Focus reference search <small>Places the cursor in the reference field</small></span>
+              <span class="shortcut-keys"><kbd>/</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Ctrl+Shift+Enter">
+              <span class="action">Parse / preview reference <small>Reads the reference and loads its text</small></span>
+              <span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>&#8629;</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Ctrl+Enter">
+              <span class="action">Display on output <small>Sends the current reference live</small></span>
+              <span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>&#8629;</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Alt+ArrowLeft">
+              <span class="action">Previous verse</span>
+              <span class="shortcut-keys"><kbd>Alt</kbd><kbd>&larr;</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Alt+ArrowRight">
+              <span class="action">Next verse</span>
+              <span class="shortcut-keys"><kbd>Alt</kbd><kbd>&rarr;</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Alt+ArrowUp">
+              <span class="action">Previous Bible version</span>
+              <span class="shortcut-keys"><kbd>Alt</kbd><kbd>&uarr;</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Alt+ArrowDown">
+              <span class="action">Next Bible version</span>
+              <span class="shortcut-keys"><kbd>Alt</kbd><kbd>&darr;</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Ctrl+Shift+A">
+              <span class="action">Toggle auto-display</span>
+              <span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Ctrl+Shift+O">
+              <span class="action">Toggle output window</span>
+              <span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Ctrl+Shift+M">
+              <span class="action">Open / close compact window</span>
+              <span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="?">
+              <span class="action">Show shortcut help <small>Always one key away in the app</small></span>
+              <span class="shortcut-keys"><kbd>?</kbd></span>
+            </div>
+            <div class="shortcut-row" data-keys="Ctrl+1">
+              <span class="action">Jump to a version <small>Ctrl+1 through Ctrl+9</small></span>
+              <span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>1&hellip;9</kbd></span>
+            </div>
+          </div>
+
+          <aside class="shortcut-tester" data-reveal style="--d: 80ms" aria-labelledby="tester-title">
+            <div class="tester-head">
+              <h3 id="tester-title">Shortcut tester</h3>
+              <button class="tester-reset" type="button" id="tester-reset">Reset</button>
+            </div>
+            <div class="tester-display" id="tester-display" tabindex="0" role="button" aria-label="Shortcut tester. Click, then press a key combination.">
+              <span class="tester-placeholder" id="tester-placeholder">Click here, then press a shortcut.<br />Try <kbd>Ctrl</kbd> + <kbd>&#8629;</kbd> or <kbd>Alt</kbd> + <kbd>&larr;</kbd>.</span>
+              <div class="keycaps" id="tester-keys" hidden></div>
+            </div>
+            <div class="tester-result" id="tester-result" aria-live="polite">
+              <strong>Waiting for a key combination</strong>
+              The tester listens on this page only. Nothing is sent anywhere.
+            </div>
+            <p class="tester-help">
+              These are the app&rsquo;s default bindings. In D&rsquo;lorah, open
+              <kbd>?</kbd> for help or change any binding in Settings.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Trust -->
+    <section class="section section-paper" id="trust">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">08 / Trust</span>
+            <p class="eyebrow">Under the hood</p>
+          </div>
+          <div class="section-intro">
+            <h2>Plain words,<br /><em>local data.</em></h2>
+            <p class="lede">
+              You do not need any of this to use D&rsquo;lorah. It is here for the curious:
+              what it runs on, where your data lives, and why it works offline.
+            </p>
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card" data-reveal>
+            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg></span>
+            <h3>A normal Windows program</h3>
+            <p>Built with Electron, React, and TypeScript. The beta installs like any other Windows app &mdash; no developer tools, no terminal, no extra setup.</p>
+            <p>Runs on Windows 10 and 11, with a setup file or a portable build.</p>
+          </article>
+          <article class="trust-card" data-reveal style="--d: 60ms">
+            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+            <h3>Your data stays with you</h3>
+            <p>Bibles, themes, and the verse list live on your computer. There is no account, no cloud library, and no subscription.</p>
+            <p>Everything lives under <code>%APPDATA%/dlorah/</code>.</p>
+          </article>
+          <article class="trust-card" data-reveal style="--d: 120ms">
+            <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg></span>
+            <h3>Fully offline</h3>
+            <p>The four bundled Bibles work without internet, and there is no online lookup or download.</p>
+            <p>If a verse cannot be loaded, the app says so instead of failing silently.</p>
+          </article>
+        </div>
+
+        <div class="trust-flow" data-reveal>
+          <div class="trust-node">
+            <span class="k">The app</span>
+            <strong>D&rsquo;lorah</strong>
+            <span>One desktop program</span>
+          </div>
+          <span class="trust-arrow" aria-hidden="true">&rarr;</span>
+          <div class="trust-node accent">
+            <span class="k">On your computer</span>
+            <strong>Local files</strong>
+            <span>Bibles &middot; themes &middot; verse list</span>
+          </div>
+          <span class="trust-arrow" aria-hidden="true">&rarr;</span>
+          <div class="trust-node">
+            <span class="k">Your own files</span>
+            <strong>Imported Bibles</strong>
+            <span>JSON &middot; Zefania XML &middot; USFM</span>
+          </div>
+        </div>
+
+        <div class="trust-note" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg>
+          <div>
+            <strong>In one sentence:</strong> D&rsquo;lorah is a Windows desktop app that keeps
+            the Bible text, the look of the slides, and the output screen in one place &mdash;
+            entirely on your computer. The beta is unsigned, so
+            Windows SmartScreen may ask for confirmation on first launch. That is expected.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Roadmap -->
+    <section class="section section-light" id="roadmap">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">09 / Roadmap</span>
+            <p class="eyebrow">What&rsquo;s next</p>
+          </div>
+          <div class="section-intro">
+            <h2>Honest<br /><em>next steps.</em></h2>
+            <p class="lede">
+              These come from the project&rsquo;s release notes and unfinished corners of the
+              code &mdash; not promises, just the direction the work is pointing.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap">
+          <aside class="roadmap-aside" data-reveal>
+            <span class="roadmap-badge"><span class="live-dot" aria-hidden="true"></span> Beta, in public</span>
+            <h3>Built slowly, with the church.</h3>
+            <p>
+              The beta is intentionally small. The most useful feedback is specific: what you
+              were doing, what happened, and what you expected. A screenshot helps.
+            </p>
+            <div style="margin-top: 1.2rem">
+              <button class="btn btn-primary btn-sm" type="button" data-open-feedback>
+                <svg class="icon" aria-hidden="true"><use href="#i-command" /></svg>
+                Share feedback
+              </button>
+            </div>
+          </aside>
+
+          <div class="roadmap-list">
+            <article class="roadmap-item" data-reveal>
+              <span class="roadmap-num">01</span>
+              <div><strong>Code signing</strong><p>So Windows warnings are quieter and the app feels more trustworthy on first launch.</p></div>
+              <span class="roadmap-status next">Next</span>
+            </article>
+            <article class="roadmap-item" data-reveal style="--d: 40ms">
+              <span class="roadmap-num">02</span>
+              <div><strong>Auto-update</strong><p>So fixes and small improvements can reach testers without a fresh download.</p></div>
+              <span class="roadmap-status later">Planned</span>
+            </article>
+            <article class="roadmap-item" data-reveal style="--d: 80ms">
+              <span class="roadmap-num">03</span>
+              <div><strong>More testing on projectors and second displays</strong><p>The real test is a Sunday morning, not a desk.</p></div>
+              <span class="roadmap-status testing">Testing</span>
+            </article>
+            <article class="roadmap-item" data-reveal style="--d: 120ms">
+              <span class="roadmap-num">04</span>
+              <div><strong>Permission checks for copyrighted translations</strong><p>Making sure the church has the right to display and stream each version.</p></div>
+              <span class="roadmap-status next">In progress</span>
+            </article>
+            <article class="roadmap-item" data-reveal style="--d: 160ms">
+              <span class="roadmap-num">05</span>
+              <div><strong>Broader Bible import support</strong><p>More formats and clearer validation for imported Bible files.</p></div>
+              <span class="roadmap-status later">Next</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Download -->
+    <section class="download-section" id="download">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-label">
+            <span class="section-index">10 / Try it</span>
+            <p class="eyebrow">Try it yourself</p>
+          </div>
+          <div class="section-intro">
+            <h2>Put Scripture<br /><em>on the screen.</em></h2>
+            <p class="lede">
+              The installer and a portable build are hosted right here on this site. Install it, or
+              run the portable version without installing anything.
+            </p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-copy" data-reveal>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/Dlorah-0.8.0-beta.2-setup.exe" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                Download installer
+              </a>
+              <a class="btn btn-ghost btn-lg" href="https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/Dlorah-0.8.0-beta.2-portable.exe" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                Portable version
+              </a>
+              <button class="btn btn-ghost btn-lg" type="button" data-copy-link>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                Copy installer link
+              </button>
+            </div>
+
+            <div class="download-meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Windows 10 &amp; 11</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> Setup + portable build</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> 0.8.0-beta.2</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg> SHA-256 checksums included</span>
+            </div>
+
+            <ol class="install-steps">
+              <li class="install-step"><span class="n">1</span><div><strong>Download the installer</strong><span>Use <em>Download installer</em> for a normal install, or <em>Portable version</em> to run without installing.</span></div></li>
+              <li class="install-step"><span class="n">2</span><div><strong>Run it</strong><span>Windows may show a warning because the beta is not signed yet. Choose <em>More info</em> &rarr; <em>Run anyway</em>.</span></div></li>
+              <li class="install-step"><span class="n">3</span><div><strong>Type a reference</strong><span>Try <em>John 3:16</em> or <em>Juan 3:16</em>, then press Enter.</span></div></li>
+              <li class="install-step"><span class="n">4</span><div><strong>Pick a theme</strong><span>Open Settings or the Canvas Editor and choose Sanctuary, Dawn, Olive, Midnight, Paper, or Aurora.</span></div></li>
+            </ol>
+          </div>
+
+          <div class="download-side" data-reveal style="--d: 80ms">
+            <div class="installer-card">
+              <p class="label">Release &middot; hosted on this site</p>
+              <h3>D&rsquo;lorah 0.8.0-beta.2</h3>
+              <p>Desktop app for Windows. Both files are the same beta; choose the installer or the portable build.</p>
+              <div class="file-chip">
+                <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+                Dlorah-0.8.0-beta.2-setup.exe
+              </div>
+              <div class="file-chip">
+                <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+                Dlorah-0.8.0-beta.2-portable.exe
+              </div>
+              <a class="drive-link" href="https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                Verify with SHA256SUMS.txt
+              </a>
+            </div>
+
+            <div class="release-card">
+              <strong>New in 0.8.0-beta.2</strong>
+              <ul>
+                <li>Import your own Bible version from a file, a folder of USFM files, or a ZIP archive (JSON, Zefania XML, USFM).</li>
+                <li>Fully offline: online translations were removed, so bundled Bibles need no connection.</li>
+                <li>Imported versions now show their real name in the output window.</li>
+              </ul>
+            </div>
+
+            <div class="smart-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+              <div>
+                <strong>The beta is unsigned</strong>
+                Windows SmartScreen may show &ldquo;Windows protected your PC.&rdquo; Choose
+                <em>More info</em> &rarr; <em>Run anyway</em>. Code signing is on the roadmap.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-foot">
+          <span>Beta software &middot; Unsigned build &middot; Your data stays on your computer</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-open-feedback>
+            <svg class="icon" aria-hidden="true"><use href="#i-command" /></svg>
+            Found a bug? Tell Mike
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Back to the top">
+            <img src="assets/logo.png" alt="" width="32" height="32" />
+            <span class="brand-word">D&rsquo;LORAH</span>
+          </a>
+          <p>Scripture on screen, simply. A calm Bible presentation app for the people who run the slides.</p>
+          <div class="footer-badges">
+            <span>Windows</span>
+            <span>0.8.0-beta.2</span>
+            <span>Local-first</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#why">Why D&rsquo;lorah</a></li>
+            <li><a href="#demo">Live demo</a></li>
+            <li><a href="#tour">Product tour</a></li>
+            <li><a href="#themes">Theme studio</a></li>
+            <li><a href="#bibles">Bible library</a></li>
+            <li><a href="#shortcuts">Shortcuts</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get started</h4>
+          <ul>
+            <li><a href="https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/Dlorah-0.8.0-beta.2-setup.exe" download target="_blank" rel="noopener noreferrer">Download beta</a></li>
+            <li><button type="button" data-copy-link>Copy installer link</button></li>
+            <li><button type="button" data-open-feedback>Share feedback</button></li>
+            <li><a href="#roadmap">What&rsquo;s next</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Details</h4>
+          <ul>
+            <li>Version<span>0.8.0-beta.2</span></li>
+            <li>Platform<span>Windows 10 &amp; 11</span></li>
+            <li>Offline Bibles<span>NKJV &middot; ASD &middot; MBB05 &middot; KJV</span></li>
+            <li>Demo text<span>Public-domain KJV sample</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 D&rsquo;lorah &middot; Made by Mike for our church. The desktop app can
+          import additional translations under their respective licenses.
+        </p>
+        <a class="to-top" href="#top">
+          Back to top
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command palette -->
+  <dialog class="dialog palette-dialog" id="palette-dialog" aria-labelledby="palette-title">
+    <div class="dialog-inner">
+      <div class="palette-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <input id="palette-input" type="search" placeholder="Jump to a section, run a demo, copy the link&hellip;" autocomplete="off" aria-labelledby="palette-title" aria-controls="palette-list" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="dialog-body" style="padding: 0">
+        <h2 class="sr-only" id="palette-title">Command palette</h2>
+        <div class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></div>
+        <div class="palette-empty" id="palette-empty" hidden>No commands match that search.</div>
+        <div class="palette-foot">
+          <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+          <span><kbd>&#8629;</kbd> Open</span>
+          <span><kbd>Esc</kbd> Close</span>
+          <span style="margin-left: auto">D&rsquo;lorah site</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Guided tour -->
+  <dialog class="dialog guided-dialog" id="guided-dialog" aria-labelledby="guided-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div class="dialog-head-copy">
+          <p class="dialog-eyebrow">Guided tour</p>
+          <h2 class="dialog-title" id="guided-heading">Seven screens, one workflow</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close guided tour">
+          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body guided-body">
+        <div class="guided-stage">
+          <div class="guided-shot">
+            <img id="guided-image" src="assets/screenshots/02_live_control.png" alt="D&rsquo;lorah Live Control." width="1600" height="1000" />
+          </div>
+          <div class="guided-copy">
+            <p class="tour-kicker" id="guided-kicker">01 &middot; Live Control</p>
+            <h3 id="guided-title">Search, preview, send.</h3>
+            <p id="guided-description">The home base for the person serving: search, preview, and send Scripture to the screen.</p>
+            <ul class="guided-points" id="guided-points"></ul>
+            <div class="guided-actions">
+              <button class="btn btn-ghost" type="button" id="guided-prev">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+                Prev
+              </button>
+              <button class="btn btn-primary" type="button" id="guided-next">
+                Next
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </button>
+              <button class="btn btn-ghost" type="button" data-close-dialog>Done</button>
+              <span class="guided-count" id="guided-count">1 / 7</span>
+            </div>
+          </div>
+        </div>
+        <div class="guided-bar"><i id="guided-bar" style="--progress: 14%"></i></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Lightbox -->
+  <dialog class="dialog lightbox-dialog" id="lightbox-dialog" aria-labelledby="lightbox-caption">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div class="dialog-head-copy">
+          <p class="dialog-eyebrow">Screenshot</p>
+          <h2 class="dialog-title" id="lightbox-caption">D&rsquo;lorah</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close screenshot">
+          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body lightbox-body">
+        <img id="lightbox-image" src="assets/screenshots/02_live_control.png" alt="D&rsquo;lorah screenshot." width="1600" height="1000" />
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Feedback -->
+  <dialog class="dialog" id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div class="dialog-head-copy">
+          <p class="dialog-eyebrow">Feedback</p>
+          <h2 class="dialog-title" id="feedback-title">Tell Mike what happened.</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close feedback">
+          <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>
+          Found a bug or something confusing? A screenshot and a sentence about what you were
+          doing are enough. This dialog does not send anything &mdash; it composes a message and
+          copies it, so you can paste it wherever you talk to Mike.
+        </p>
+        <form id="feedback-form" style="margin-top: 0.9rem">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fb-name">Your name <span style="color: #5f708c">(optional)</span></label>
+              <input id="fb-name" name="name" type="text" placeholder="Mike" autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="fb-context">What were you doing? <span style="color: #5f708c">(optional)</span></label>
+              <input id="fb-context" name="context" type="text" placeholder="Displaying Psalm 23 during the service" />
+            </div>
+            <div class="form-field full">
+              <label for="fb-what">What happened?</label>
+              <textarea id="fb-what" name="what" placeholder="The verse preview stayed blank after I typed Juan 3:16&hellip;" required></textarea>
+            </div>
+            <div class="form-field full">
+              <label for="fb-expected">What did you expect? <span style="color: #5f708c">(optional)</span></label>
+              <input id="fb-expected" name="expected" type="text" placeholder="The verse to appear in the preview" />
+            </div>
+          </div>
+          <p class="form-hint">
+            Include the app version if you can: <strong>D&rsquo;lorah 0.8.0-beta.2</strong>. A
+            screenshot pasted alongside the message helps more than a long description.
+          </p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="button" id="fb-copy">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+              Copy feedback
+            </button>
+            <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg>
+    <span id="toast-text">Copied.</span>
+  </div>
+
+  <script src="assets/js/bible-demo.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
