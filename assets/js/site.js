@@ -7,7 +7,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const INSTALL_URL =
-    'https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.2/Dlorah-0.8.0-beta.2-setup.exe';
+    'https://github.com/sir-mic/dlorah-downloads/releases/download/v0.8.0-beta.3/Dlorah-0.8.0-beta.3-setup.exe';
   const BIBLE = window.DLORAH_BIBLE;
 
   const escapeHTML = (value) =>
@@ -286,21 +286,99 @@
       .trim();
   }
 
+  const aliasCache = new Map();
+
+  // Exact spellings that resolve to a book. For numbered books the number is
+  // combined with every alias of the base book ("jn" -> "1 jn"), while short
+  // 2/3-letter inputs for other books are handled by the prefix pass below.
+  function aliasesFor(book) {
+    if (aliasCache.has(book.id)) return aliasCache.get(book.id);
+
+    const aliases = new Set();
+    const add = (value) => {
+      const normalized = normalizeReference(value);
+      if (normalized) aliases.add(normalized);
+    };
+    const addPrefixes = (value, into) => {
+      for (const word of normalizeReference(value).split(' ')) {
+        if (word.length >= 2) into.add(word.slice(0, 2));
+        if (word.length >= 3) into.add(word.slice(0, 3));
+      }
+    };
+
+    add(book.id);
+    add(book.name);
+    add(book.display);
+    for (const alias of book.aliases || []) add(alias);
+
+    const numbered = String(book.name || '').match(/^(\d+)\s+(.+)$/);
+    if (!numbered) {
+      aliasCache.set(book.id, aliases);
+      return aliases;
+    }
+
+    const number = numbered[1];
+    const primaryName = numbered[2];
+    const baseAliases = new Set();
+
+    const addBase = (value) => {
+      const normalized = normalizeReference(value);
+      if (normalized) baseAliases.add(normalized);
+    };
+
+    addBase(primaryName);
+    addPrefixes(primaryName, baseAliases);
+
+    for (const alias of book.aliases || []) {
+      const normalized = normalizeReference(alias);
+      const base = normalized.startsWith(number)
+        ? normalized.replace(/^\d+\s*/, '')
+        : normalized;
+      addBase(base);
+      addPrefixes(base, baseAliases);
+    }
+
+    const baseBook = BIBLE.books.find(
+      (candidate) =>
+        !/^\d/.test(candidate.name || '') &&
+        normalizeReference(candidate.name) === normalizeReference(primaryName)
+    );
+    if (baseBook) {
+      for (const alias of aliasesFor(baseBook)) baseAliases.add(alias);
+    }
+
+    for (const base of baseAliases) {
+      if (base.startsWith(number) || base.startsWith(`${number} `)) continue;
+      add(`${number} ${base}`);
+      add(`${number}${base}`);
+    }
+
+    // Accept the number with or without a following space: "1 jn" and "1jn".
+    for (const alias of Array.from(aliases)) {
+      const numberedAlias = alias.match(/^(\d+)\s*(.+)$/);
+      if (numberedAlias) {
+        add(`${numberedAlias[1]} ${numberedAlias[2]}`);
+        add(`${numberedAlias[1]}${numberedAlias[2]}`);
+      }
+    }
+
+    aliasCache.set(book.id, aliases);
+    return aliases;
+  }
+
   function findBook(input) {
     if (!BIBLE || !Array.isArray(BIBLE.books)) return null;
     const normalized = normalizeReference(input);
     if (!normalized) return null;
 
-    const namesFor = (book) => [book.name, book.display, ...(book.aliases || [])].filter(Boolean);
-
     for (const book of BIBLE.books) {
-      if (namesFor(book).some((name) => normalizeReference(name) === normalized)) return book;
+      if (aliasesFor(book).has(normalized)) return book;
     }
 
     if (normalized.length >= 2) {
       for (const book of BIBLE.books) {
-        if (namesFor(book).some((name) => normalizeReference(name).startsWith(normalized))) {
-          return book;
+        for (const alias of aliasesFor(book)) {
+          if (alias.startsWith(normalized)) return book;
         }
       }
     }
@@ -1636,7 +1714,7 @@
       '',
       `What I expected: ${expected || '(not given)'}`,
       '',
-      'App: D’lorah 0.8.0-beta.2 (Windows)',
+      'App: D’lorah 0.8.0-beta.3 (Windows)',
       'Site: D’lorah product presentation'
     ].join('\n');
   }

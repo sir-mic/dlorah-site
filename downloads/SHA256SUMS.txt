@@ -1,2 +1,2 @@
-668e569caf572fa175a58a47afa76eb4241892e4dadd4a326a7478f20a69ba92  Dlorah-0.8.0-beta.2-setup.exe
-8d08cbdf335886d2b8bec330d83cb905f68a69236ff6af6aa93d4fc34806cd04  Dlorah-0.8.0-beta.2-portable.exe
+3848f8a776ac6006b111f849b0ad807ffab43193720fadf3c41686955ec999f4  Dlorah-0.8.0-beta.3-setup.exe
+3678fae4f1d9d74585095395f45d7b880a54e1b3fcdb642f7e3a5d2989571e13  Dlorah-0.8.0-beta.3-portable.exe
